@@ -10,6 +10,8 @@ set background=dark
 
 colorscheme onedark 
 
+set belloff=all
+
 set clipboard=unnamedplus
 set showcmd
 

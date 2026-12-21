@@ -74,20 +74,12 @@
    XF86AudioLowerVolume
 
 #Increase Brightness
-"brillo -q -A 10"
+"brightnessctl -e set +10%"
    XF86MonBrightnessUp
 
 #Decrease Brightness
-"brillo -q -U 10"
+"brightnessctl -e set 10%-"
    XF86MonBrightnessDown
-
-#Increase Keyboard Brightness
-"brightnessctl --device='tpacpi::kbd_backlight' set +1"
-   XF86MonBrightnessUp + Shift
-
-#Decrease Keyboard Brightness
-"brightnessctl --device='tpacpi::kbd_backlight' set 1-"
-   XF86MonBrightnessDown + Shift
 
 #Screen shot
 "flameshot full -p ~/Pictures/Screenshots"

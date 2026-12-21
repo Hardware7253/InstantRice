@@ -1,0 +1,25 @@
+{
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "workbench.colorTheme": "One Dark Pro Darker",
+    "files.autoSave": "afterDelay",
+    "editor.fontWeight": "550",
+    "editor.fontFamily": "'JetBrains Mono', monospace",
+    "vim.useSystemClipboard": true,
+
+    "editor.tokenColorCustomizations": {
+        "comments": {
+            "foreground": "#636d83",
+            "fontStyle": "italic"
+        }
+    },
+
+    "workbench.colorCustomizations": {
+        "activityBar.background": "#191d24",
+        "activityBar.foreground": "#61afef",
+        "activityBar.inactiveForeground": "#636d83",
+        "activityBar.activeBorder": "#61afef",
+        "activityBar.activeBackground": "#343a46",
+        "activityBarBadge.background": "#c678dd",
+        "activityBarBadge.foreground": "#191d24"
+    }
+}
