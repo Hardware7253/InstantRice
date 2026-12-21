@@ -87,10 +87,6 @@ cp -a config/wal/templates/. "$HOME/.config/wal/templates/"
 cp -a config/rofi "$HOME/.config/"
 cp -a config/awesome "$HOME/.config/"
 
-# WPG
-mkdir -p "$HOME/.config/wpg"
-cp -a config/wpg/templates "$HOME/.config/wpg/"
-
 # Code
 mkdir -p "$HOME/.config/Code/User"
 cp config/code/* "$HOME/.config/Code/User/"
@@ -99,6 +95,7 @@ cp config/code/* "$HOME/.config/Code/User/"
 cp -a Themes "$HOME/"
 mkdir -p "$HOME/Pictures/Screenshots"
 
+wpg-install -i -g
 bind -f "$HOME/.inputrc"
 clear
 

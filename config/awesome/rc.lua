@@ -230,7 +230,7 @@ gears.timer {
     end
 }
 
--- Seperato  r
+-- Separator
 local function make_separator()
     return wibox.widget.textbox(" | ")
 end
