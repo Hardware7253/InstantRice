@@ -99,8 +99,8 @@ cp config/code/* "$HOME/.config/Code/User/"
 cp -a Themes "$HOME/"
 mkdir -p "$HOME/Pictures/Screenshots"
 
-wpg-install -i -g
 bind -f "$HOME/.inputrc"
+wpg-install.sh -i -g
 clear
 
 echo "Install complete"
