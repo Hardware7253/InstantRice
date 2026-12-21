@@ -11,7 +11,7 @@ clear
 
 # Required pacman installs
 sudo pacman -S --needed git base-devel \
-xorg-server libx11 xorg-xrdb ttf-jetbrains-mono awesome rofi xbindkeys sddm lxappearance \
+xorg-server libx11 xorg-xrdb ttf-jetbrains-mono awesome picom rofi xbindkeys sddm lxappearance \
 pcmanfm udiskie xdg-utils ntfs-3g gvfs-mtp zip unzip xarchiver \
 pulseaudio pulseaudio-jack pulseaudio-alsa pavucontrol pamixer \
 fastfetch htop flameshot gvim mpv polkit-gnome tauon-music-box code
@@ -76,6 +76,9 @@ cp -a config/.vim "$HOME/"
 # Create config directory
 mkdir -p "$HOME/.config"
 
+# Picom
+cp -a config/picom.conf "$HOME/.config/"
+
 # Kitty
 cp -a config/kitty "$HOME/.config/"
 
@@ -90,6 +93,7 @@ cp -a config/awesome "$HOME/.config/"
 # Code
 mkdir -p "$HOME/.config/Code/User"
 cp config/code/* "$HOME/.config/Code/User/"
+
 
 # Do other stuff
 cp -a Themes "$HOME/"

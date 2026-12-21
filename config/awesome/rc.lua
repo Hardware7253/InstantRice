@@ -18,9 +18,9 @@ local hotkeys_popup = require("awful.hotkeys_popup")
 -- when client with a matching name is opened:
 require("awful.hotkeys_popup.keys")
 
--- Start Polkit authentication agent
 awful.spawn.with_shell("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
 awful.spawn("xbindkeys")
+awful.spawn("picom")
 
 -- {{{ Error handling
 -- Check if awesome encountered an error during startup and fell back to
