@@ -30,7 +30,7 @@ theme.fg_minimize   = theme.bg_normal
 theme.useless_gap   = dpi(0)
 theme.border_width  = dpi(1)
 theme.border_normal = xrdb.color0
-theme.border_focus  = theme.bg_focus
+theme.border_focus  = theme.color4
 theme.border_marked = xrdb.color12
 
 -- There are other variable sets

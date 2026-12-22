@@ -11,7 +11,8 @@ clear
 
 # Required pacman installs
 sudo pacman -S --needed git base-devel \
-xorg-server libx11 xorg-xrdb ttf-jetbrains-mono awesome picom rofi xbindkeys sddm lxappearance \
+xorg-server libx11 xorg-xrdb ttf-jetbrains-mono awesome picom  \
+rofi xbindkeys sddm lxappearance \
 pcmanfm udiskie xdg-utils ntfs-3g gvfs-mtp zip unzip xarchiver \
 pulseaudio pulseaudio-jack pulseaudio-alsa pavucontrol pamixer \
 fastfetch htop flameshot gvim mpv polkit-gnome tauon-music-box code
