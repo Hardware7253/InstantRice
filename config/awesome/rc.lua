@@ -18,9 +18,18 @@ local hotkeys_popup = require("awful.hotkeys_popup")
 -- when client with a matching name is opened:
 require("awful.hotkeys_popup.keys")
 
-awful.spawn.with_shell("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
-awful.spawn("xbindkeys")
-awful.spawn("picom")
+local function spawn_once(command, process)
+    awful.spawn.with_shell(
+        "pgrep -x '" .. process .. "' > /dev/null || " .. command
+    )
+end
+
+spawn_once("xbindkeys", "xbindkeys")
+spawn_once("picom", "picom")
+
+-- Disable monitor power saving
+-- awful.spawn("xset -dpms")
+-- awful.spawn("xset s off")
 
 -- {{{ Error handling
 -- Check if awesome encountered an error during startup and fell back to
@@ -352,8 +361,6 @@ awful.screen.connect_for_each_screen(function(s)
             -- mykeyboardlayout,
             -- wibox.widget.systray(),
             wibox.widget.textbox(" "),
-            battery_text,
-            make_separator(),
             ram_text,
             make_separator(),
             cpu_text,
@@ -626,8 +633,23 @@ awful.rules.rules = {
                      keys = clientkeys,
                      buttons = clientbuttons,
                      screen = awful.screen.preferred,
-                     placement = awful.placement.no_overlap+awful.placement.no_offscreen
+                     placement = awful.placement.no_overlap+awful.placement.no_offscreen,
+                     maximized_vertical   = false,
+                     maximized_horizontal = false,
+                     floating = false,
+                     maximized = false
      }
+    },
+
+    -- Dialog windows should float
+    {
+        rule_any = {
+            type = { "dialog" },
+        },
+        properties = {
+            floating = true,
+            ontop = true,
+        },
     },
 
     -- Floating clients.
