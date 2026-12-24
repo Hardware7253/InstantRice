@@ -24,8 +24,9 @@ local function spawn_once(command, process)
     )
 end
 
+awful.spawn.with_shell('wpg -s "$(wpg -c)"')
 spawn_once("xbindkeys", "xbindkeys")
-spawn_once("picom", "picom")
+-- spawn_once("picom", "picom")
 
 -- Disable monitor power saving
 -- awful.spawn("xset -dpms")
@@ -756,5 +757,22 @@ end)
 
 client.connect_signal("focus", function(c) c.border_color = beautiful.border_focus end)
 client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_normal end)
+
+-- Restart awesome once after first start
+-- Otherwise the theme doesn't load properly
+local marker = "/tmp/awesome-restarted"
+local file = io.open(marker, "r")
+if not file then
+    file = io.open(marker, "w")
+    if file then
+        file:write("1")
+        file:close()
+    end
+
+    os.execute("sleep 1")
+    awesome.restart()
+else
+    file:close()
+end
 
 -- }}}

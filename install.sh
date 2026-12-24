@@ -85,7 +85,7 @@ cp -a config/kitty "$HOME/.config/"
 
 # Wal
 mkdir -p "$HOME/.config/wal/templates"
-cp -a config/wal/templates/. "$HOME/.config/wal/templates/"
+cp -a config/wal/templates/* "$HOME/.config/wal/templates/"
 
 # Rofi and Awesome
 cp -a config/rofi "$HOME/.config/"
@@ -99,10 +99,12 @@ cp config/code/* "$HOME/.config/Code/User/"
 sudo mkdir -p /etc/X11/xorg.conf.d
 sudo cp -a config/40-libinput.conf /etc/X11/xorg.conf.d/
 
-# Do other stuff
-cp -a Themes "$HOME/"
+# Make pictures directory
 mkdir -p "$HOME/Pictures/Screenshots"
+mkdir -p "$HOME/Pictures/Wallpapers"
+cp -a Themes/Wallpapers "$HOME/Pictures/"
 
+# Setup stuff
 bind -f "$HOME/.inputrc"
 wpg -l
 wpg-install.sh -i -g
@@ -115,12 +117,12 @@ if [[ -f "$FILE" ]] && ! grep -qix 'NoDisplay=true' "$FILE"; then
 fi
 
 echo "Install complete"
-echo "Colours can be generated with wpgtk, a custom onedark theme is available in the ~/Themes dir"
+echo "Colours and BG can be set with wpgtk, a onedark colour theme is available in this repo's Themes dir"
 echo "GTK theme can be set in lxappearance"
-echo "The command wpg-install.sh -i -g may need to be run again after the first time wpgtk is opened to get it to generate colours for icons and the gtk theme"
+echo "The command wpg-install.sh -i -g may need to be run again after the first time wpgtk is opened to generate it's templates"
 echo "Adjust monitor layout with arandr"
-echo "In vim use :PlugInstall to install the theme"
-echo "After running volume may need to be unmuted in pavucontrol"
+echo "In vim use :PlugInstall to install the onedark theme"
+echo "Audio settings can be adjusted in pavucontrol"
 echo
 read -n 1 -s -r -p "Press any key to continue"
 clear
