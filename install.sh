@@ -12,7 +12,7 @@ clear
 # Required pacman installs
 sudo pacman -S --needed git base-devel \
 xorg-server libx11 xorg-xrdb ttf-jetbrains-mono awesome picom  \
-rofi xbindkeys sddm lxappearance \
+rofi xbindkeys sddm kitty brightnessctl lxappearance \
 pcmanfm udiskie xdg-utils ntfs-3g gvfs-mtp zip unzip xarchiver \
 pulseaudio pulseaudio-jack pulseaudio-alsa pavucontrol pamixer \
 fastfetch htop flameshot gvim mpv polkit-gnome tauon-music-box code
@@ -101,12 +101,23 @@ cp -a Themes "$HOME/"
 mkdir -p "$HOME/Pictures/Screenshots"
 
 bind -f "$HOME/.inputrc"
+wpg -l
 wpg-install.sh -i -g
 clear
+
+# Prevent pcman preferences desktop entry from showing in rofi
+FILE="/usr/share/applications/pcmanfm-desktop-pref.desktop"
+if [[ -f "$FILE" ]] && ! grep -qix 'NoDisplay=true' "$FILE"; then
+    sudo sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$FILE"
+fi
+
 
 echo "Install complete"
 echo "Colours can be generated with wpgtk, a custom onedark theme is available in the ~/Themes dir"
 echo "GTK theme can be set in lxappearance"
+echo "Use PlugInstall to install onedark vim"
+echo "The command wpg-install.sh -i -g may need to be run again after the first time wpgtk is opened to get it to generate colours for icons and the gtk theme"
+echo "After running volume may need to be unmuted in pavucontrol"
 echo
 read -n 1 -s -r -p "Press any key to continue"
 clear
