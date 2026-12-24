@@ -12,9 +12,9 @@ clear
 # Required pacman installs
 sudo pacman -S --needed git base-devel \
 xorg-server libx11 xorg-xrdb ttf-jetbrains-mono awesome picom  \
-rofi xbindkeys sddm kitty brightnessctl lxappearance \
-pcmanfm udiskie xdg-utils ntfs-3g gvfs-mtp zip unzip xarchiver \
+rofi xbindkeys sddm kitty brightnessctl lxappearance xorg-xinput \
 pulseaudio pulseaudio-jack pulseaudio-alsa pavucontrol pamixer \
+pcmanfm udiskie xdg-utils ntfs-3g gvfs-mtp zip unzip xarchiver arandr \
 fastfetch htop flameshot gvim mpv polkit-gnome tauon-music-box code
 
 sudo systemctl enable sddm
@@ -95,6 +95,9 @@ cp -a config/awesome "$HOME/.config/"
 mkdir -p "$HOME/.config/Code/User"
 cp config/code/* "$HOME/.config/Code/User/"
 
+# Disable mouse accel
+sudo mkdir -p /etc/X11/xorg.conf.d
+sudo cp -a config/40-libinput.conf /etc/X11/xorg.conf.d/
 
 # Do other stuff
 cp -a Themes "$HOME/"
@@ -111,12 +114,12 @@ if [[ -f "$FILE" ]] && ! grep -qix 'NoDisplay=true' "$FILE"; then
     sudo sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$FILE"
 fi
 
-
 echo "Install complete"
 echo "Colours can be generated with wpgtk, a custom onedark theme is available in the ~/Themes dir"
 echo "GTK theme can be set in lxappearance"
-echo "Use PlugInstall to install onedark vim"
 echo "The command wpg-install.sh -i -g may need to be run again after the first time wpgtk is opened to get it to generate colours for icons and the gtk theme"
+echo "Adjust monitor layout with arandr"
+echo "In vim use :PlugInstall to install the theme"
 echo "After running volume may need to be unmuted in pavucontrol"
 echo
 read -n 1 -s -r -p "Press any key to continue"
